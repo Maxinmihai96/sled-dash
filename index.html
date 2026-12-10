@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#1d5fb8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1320x2868.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1284x2778.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="startup-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="startup-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="startup-750x1334.jpg">
 <script>try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}catch(e){}</script>
 <title>Sled Dash</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
@@ -19,25 +28,25 @@
    COLOUR: lumina fiecărei lumi, portocaliu pentru boost
    TYPE/LAYOUT: Fredoka; scor și viteză sus, ecrane centrale */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;min-height:100lvh;background:#1a2a44;overflow:hidden;touch-action:none;user-select:none;font-family:Fredoka,system-ui,sans-serif;color:#fff}
+html,body{height:var(--H,100%);background:#9cc8ee url(splash.jpg) center/cover no-repeat;overflow:hidden;touch-action:none;user-select:none;font-family:Fredoka,system-ui,sans-serif;color:#fff}
 canvas{display:block;position:fixed;top:0;left:0}
-#hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(14px,env(safe-area-inset-top)) 16px 0;font-size:22px;font-weight:700;text-shadow:0 2px 6px #0008;pointer-events:none}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(14px,var(--sat,env(safe-area-inset-top))) 16px 0;font-size:22px;font-weight:700;text-shadow:0 2px 6px #0008;pointer-events:none}
 #spd{font-size:15px;opacity:.9;display:block}
 #zone{z-index:2;position:absolute;top:70px;left:0;right:0;text-align:center;font-size:19px;text-shadow:0 2px 8px #000a;opacity:0;transition:opacity .6s;pointer-events:none}
 #flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 55%,#ff8a0055);opacity:0;transition:opacity .25s}
-.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#0000 20%,#000b);text-align:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#0000 20%,#000b);text-align:center;padding:max(24px,var(--sat,env(safe-area-inset-top))) 22px max(24px,var(--sab,env(safe-area-inset-bottom)))}
 .scr.show{display:flex}
 .scr h1{font-size:54px;line-height:1;text-shadow:0 4px 18px #000a;letter-spacing:.5px}
 .sub{font-size:18px;opacity:.95;text-shadow:0 2px 6px #0009;margin-top:-6px}
 .best{font-size:17px;text-shadow:0 2px 6px #0009;opacity:.9}
-.tip{font-size:14px;opacity:.85;text-shadow:0 2px 6px #0009;max-width:300px;position:absolute;bottom:max(26px,env(safe-area-inset-bottom))}
+.tip{font-size:14px;opacity:.85;text-shadow:0 2px 6px #0009;max-width:300px;position:absolute;bottom:max(26px,var(--sab,env(safe-area-inset-bottom)))}
 button{font:700 20px Fredoka,sans-serif;color:#5a2a00;background:#ffb02e;border:0;border-radius:18px;min-height:56px;padding:0 34px;box-shadow:0 5px 0 #c27400;cursor:pointer}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 #c27400}
 #go{font-size:26px;min-width:220px;min-height:66px}
 button.sec{background:#ffffffe6;color:#23303d;box-shadow:0 5px 0 #9aa6b2;font-size:18px;min-height:50px;padding:0 22px}
 .row{display:flex;gap:12px}
 .pill{background:#000000aa;border-radius:99px;padding:7px 14px;font-size:17px;font-weight:700}
-.corner{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+.corner{position:absolute;top:max(16px,var(--sat,env(safe-area-inset-top)));right:16px}
 .panel{background:#0009}
 #shop{justify-content:flex-end;background:linear-gradient(#0000 45%,#0009)}#shop .box{max-height:40vh;padding:12px;gap:8px;border-radius:20px}#shop .box h2{font-size:20px}#shop .tabs .tab{min-height:34px;font-size:14px}#shop #grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#shop .card{padding:6px 4px;gap:4px;border-radius:12px}#shop .sw{width:40px;height:40px;font-size:22px}#shop .card b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#shop .card button{min-height:28px;font-size:11px;padding:0 4px;border-radius:9px}#shop button.sec{min-height:38px;font-size:15px}
 .box{background:#f4f6f8;color:#1d2731;border-radius:24px;padding:20px;width:min(92vw,420px);max-height:86vh;display:flex;flex-direction:column;gap:14px}
@@ -66,7 +75,7 @@ button.sec{background:#ffffffe6;color:#23303d;box-shadow:0 5px 0 #9aa6b2;font-si
 .msh{display:flex;justify-content:space-between;align-items:center;font-size:15px}.mult{background:#ffb02e;color:#5a2a00;border-radius:99px;padding:2px 10px;font-weight:700}
 .msr{display:flex;flex-direction:column;gap:3px;font-size:13px}.msr i{display:block;height:6px;border-radius:9px;background:#ffffff33;overflow:hidden}.msr u{display:block;height:100%;background:#ffb02e;text-decoration:none}.msr.ok{opacity:.65}.msr.ok u{background:#2fb36a}
 #dGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dd{background:#fff;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 2px 6px #0001}.dd small{font-size:11px;color:#6a7682}.dd b{font-size:13px}.dd.past{opacity:.45}.dd.now{outline:3px solid #ffb02e;transform:scale(1.05)}.dd:last-child{grid-column:span 2;background:#fff4dc}
-#toast{position:absolute;left:50%;top:max(70px,env(safe-area-inset-top));transform:translate(-50%,-20px);background:#1d2731ee;color:#fff;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;pointer-events:none;max-width:88vw;text-align:center;z-index:9}
+#toast{position:absolute;left:50%;top:max(70px,var(--sat,env(safe-area-inset-top)));transform:translate(-50%,-20px);background:#1d2731ee;color:#fff;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;pointer-events:none;max-width:88vw;text-align:center;z-index:9}
 #toast b{font-size:17px;color:#ffd23f}#toast span{font-size:13px}#toast.on{animation:tst 2.6s ease}@keyframes tst{0%{opacity:0;transform:translate(-50%,-20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 .oscore{display:flex;flex-direction:column;align-items:center}.oscore b{font-size:44px;line-height:1;text-shadow:0 3px 12px #0009}.oscore span{font-size:14px;opacity:.85}
 .tip{display:none}
@@ -98,7 +107,7 @@ button.sec:active{box-shadow:0 1px 0 #9aa6b2}
 #shop button.sec{background:linear-gradient(180deg,#ffffffee,#e9eef3ee);box-shadow:0 4px 0 #a9b4bf,inset 0 1px 0 #fff;border-radius:16px}
 #shop .sw{box-shadow:inset 0 -6px 0 #0002,0 4px 10px #0002,0 0 0 3px #ffffffb0}
 
-#splash{position:fixed;inset:0;z-index:999;background:#bfe0ff url(splash.jpg) center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(60px,calc(env(safe-area-inset-top) + 34px)) 0 max(46px,calc(env(safe-area-inset-bottom) + 30px));transition:opacity .7s ease,transform .7s ease}
+#splash{position:fixed;inset:0;z-index:999;background:#bfe0ff url(splash.jpg) center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(60px,calc(var(--sat,env(safe-area-inset-top)) + 34px)) 0 max(46px,calc(var(--sab,env(safe-area-inset-bottom)) + 30px));transition:opacity .7s ease,transform .7s ease}
 #splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
 #splash .spT{font:700 44px Fredoka,'Arial Rounded MT Bold',sans-serif;color:#fff;letter-spacing:1.5px;-webkit-text-stroke:2px #1d5fb8;text-shadow:0 4px 0 #1d5fb8,0 8px 18px #0005;animation:spIn .9s cubic-bezier(.2,1.4,.4,1) both}
 #splash .spB{width:min(70vw,300px);display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -198,7 +207,13 @@ const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performanc
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.88;
 document.body.prepend(R.domElement);
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(66,innerWidth/VH(),.1,400);
-['pageshow','orientationchange'].forEach(e=>addEventListener(e,()=>setTimeout(()=>dispatchEvent(new Event('resize')),350)));setTimeout(()=>dispatchEvent(new Event('resize')),600);addEventListener('resize',()=>{R.setSize(innerWidth,VH());cam.aspect=innerWidth/VH();cam.updateProjectionMatrix()});
+function fitScreen(){try{const de=document.documentElement;de.style.setProperty('--H',VH()+'px');
+ const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(pr);const cs=getComputedStyle(pr),t=parseFloat(cs.paddingTop)||0,b=parseFloat(cs.paddingBottom)||0;pr.remove();
+ let sa=false;try{sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches}catch(e){}
+ const notch=screen.height>=812&&innerWidth<VH();
+ if(sa&&notch&&t<20)de.style.setProperty('--sat',(screen.height>=852?59:47)+'px');else de.style.removeProperty('--sat');
+ if(sa&&notch&&b<10)de.style.setProperty('--sab','34px');else de.style.removeProperty('--sab')}catch(e){}}
+fitScreen();addEventListener('resize',fitScreen);['pageshow','orientationchange'].forEach(e=>addEventListener(e,()=>setTimeout(()=>dispatchEvent(new Event('resize')),350)));setTimeout(()=>dispatchEvent(new Event('resize')),600);addEventListener('resize',()=>{R.setSize(innerWidth,VH());cam.aspect=innerWidth/VH();cam.updateProjectionMatrix()});
 const hemi=new THREE.HemisphereLight(0xdfe9f5,0x3a3026,.7);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d8,2);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:120});S.add(sun,sun.target);
