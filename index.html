@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<link rel="preload" as="image" href="splash.jpg"><style>html,body{margin:0;background:#9cc8ee url(splash.jpg) center/cover no-repeat fixed}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7,6 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Sled Dash">
 <meta name="theme-color" content="#1d5fb8">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script>try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}catch(e){}</script>
 <title>Sled Dash</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,8 +19,8 @@
    COLOUR: lumina fiecărei lumi, portocaliu pentru boost
    TYPE/LAYOUT: Fredoka; scor și viteză sus, ecrane centrale */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#7d8b98;overflow:hidden;touch-action:none;user-select:none;font-family:Fredoka,system-ui,sans-serif;color:#fff}
-canvas{display:block}
+html,body{height:100%;min-height:100lvh;background:#1a2a44;overflow:hidden;touch-action:none;user-select:none;font-family:Fredoka,system-ui,sans-serif;color:#fff}
+canvas{display:block;position:fixed;top:0;left:0}
 #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(14px,env(safe-area-inset-top)) 16px 0;font-size:22px;font-weight:700;text-shadow:0 2px 6px #0008;pointer-events:none}
 #spd{font-size:15px;opacity:.9;display:block}
 #zone{z-index:2;position:absolute;top:70px;left:0;right:0;text-align:center;font-size:19px;text-shadow:0 2px 8px #000a;opacity:0;transition:opacity .6s;pointer-events:none}
@@ -171,7 +174,7 @@ button:active{filter:brightness(.96)}
 <script src="GLTFLoader.js"></script>
 <script>if(window.THREE&&!THREE.GLTFLoader){const c='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';document.write('<script src="'+c+'libs/fflate.min.js"><\/script><script src="'+c+'loaders/FBXLoader.js"><\/script><script src="'+c+'loaders/GLTFLoader.js"><\/script>')}</script>
 
-<script>var RIMK={value:1};
+<script>var RIMK={value:1};function VH(){const ih=window.innerHeight;let sa=false;try{sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches}catch(e){}return sa&&innerWidth<ih?Math.max(ih,screen.height):Math.max(ih,(document.documentElement&&document.documentElement.clientHeight)||0)}
 {
 document.getElementById('load').remove();
 const $=id=>document.getElementById(id);
@@ -191,11 +194,11 @@ const RIDERS=[{id:'penguin',price:0,icon:'🐧',bg:'#26303d'},{id:'duck',price:5
 const TEST_UNLOCK=true; // TODO: false înainte de lansare
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 
-const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight);
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,VH());
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.88;
 document.body.prepend(R.domElement);
-const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,400);
-addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(66,innerWidth/VH(),.1,400);
+['pageshow','orientationchange'].forEach(e=>addEventListener(e,()=>setTimeout(()=>dispatchEvent(new Event('resize')),350)));setTimeout(()=>dispatchEvent(new Event('resize')),600);addEventListener('resize',()=>{R.setSize(innerWidth,VH());cam.aspect=innerWidth/VH();cam.updateProjectionMatrix()});
 const hemi=new THREE.HemisphereLight(0xdfe9f5,0x3a3026,.7);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d8,2);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:120});S.add(sun,sun.target);
@@ -371,7 +374,7 @@ const finalM=SM('uniform sampler2D tS,tB;uniform float uBloom,uSpeed,uTime,uVig;
  'c+=(fract(sin(dot(vUv*uRes+uTime,vec2(12.9898,78.233)))*43758.5453)-.5)*.03;gl_FragColor=vec4(clamp(c,0.,1.),1.);}',
  {tS:{value:null},tB:{value:null},uBloom:{value:.9},uSpeed:{value:0},uTime:{value:0},uVig:{value:1.1},uTint:{value:new THREE.Vector3(1,1,1)},uRes:{value:new THREE.Vector2()}});
 let post=null,reflOn=true;
-function initPost(){try{const w=Math.floor(innerWidth*R.getPixelRatio()),h=Math.floor(innerHeight*R.getPixelRatio());
+function initPost(){try{const w=Math.floor(innerWidth*R.getPixelRatio()),h=Math.floor(VH()*R.getPixelRatio());
  if(post){post.s.dispose();post.r.dispose();post.b1.dispose();post.b2.dispose()}
  const ms=THREE.WebGLMultisampleRenderTarget&&R.capabilities.isWebGL2;
  const s=ms?new THREE.WebGLMultisampleRenderTarget(w,h,{encoding:THREE.sRGBEncoding}):new THREE.WebGLRenderTarget(w,h,{encoding:THREE.sRGBEncoding});if(ms)s.samples=4;
@@ -387,14 +390,14 @@ function renderFrame(t,v){if(!post){reflU.uOn.value=0;R.setRenderTarget(null);R.
  brightM.uniforms.t.value=post.s.texture;brightM.uniforms.px.value.set(1/post.w,1/post.h);pass(brightM,post.b1);
  for(let k=0;k<2;k++){blurM.uniforms.t.value=post.b1.texture;blurM.uniforms.dir.value.set((k+1)/post.bw,0);pass(blurM,post.b2);blurM.uniforms.t.value=post.b2.texture;blurM.uniforms.dir.value.set(0,(k+1)/post.bh);pass(blurM,post.b1)}
  const f=finalM.uniforms;f.tS.value=post.s.texture;f.tB.value=post.b1.texture;f.uTime.value=t%1000;f.uSpeed.value=Math.max(0,(v-36)/20)+boost*.03;pass(finalM,null)}
-function applyGfx(){if(SV.gfx=='high'){R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight);initPost();reflOn=true}else{post=null;reflOn=false;R.setPixelRatio(Math.min(devicePixelRatio,1.3));R.setSize(innerWidth,innerHeight)}}
+function applyGfx(){if(SV.gfx=='high'){R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,VH());initPost();reflOn=true}else{post=null;reflOn=false;R.setPixelRatio(Math.min(devicePixelRatio,1.3));R.setSize(innerWidth,VH())}}
 applyGfx();addEventListener('resize',()=>setTimeout(()=>{if(post)initPost()},50));
 // auto quality
 let fpsT=0,fpsN=0,lowFor=0;
 let frameHud=0,qT=0,reflSkip=false,frameN=0,lowT=0,highT=0;let prCap=9;function quality(dt){qT+=dt;if(qT<3||st!='play')return;fpsT+=dt;fpsN++;if(fpsT>=1){const fps=fpsN/fpsT;fpsT=fpsN=0;
  reflSkip=fps<45;if(fps<50)lowT++;else lowT=0;if(fps>58.5)highT++;else highT=0;const pr=R.getPixelRatio(),maxPr=Math.min(devicePixelRatio,SV.gfx=='high'?1.75:1.3,prCap);
- if(lowT>=2){lowT=0;highT=0;if(pr>1.05){prCap=Math.max(1,pr*.88);R.setPixelRatio(prCap);R.setSize(innerWidth,innerHeight);if(post)initPost()}else if(reflOn)reflOn=false;else if(post){post=null}}
- if(highT>=8&&pr<maxPr-.01){highT=0;R.setPixelRatio(Math.min(maxPr,pr*1.06));R.setSize(innerWidth,innerHeight);if(post)initPost()}}}
+ if(lowT>=2){lowT=0;highT=0;if(pr>1.05){prCap=Math.max(1,pr*.88);R.setPixelRatio(prCap);R.setSize(innerWidth,VH());if(post)initPost()}else if(reflOn)reflOn=false;else if(post){post=null}}
+ if(highT>=8&&pr<maxPr-.01){highT=0;R.setPixelRatio(Math.min(maxPr,pr*1.06));R.setSize(innerWidth,VH());if(post)initPost()}}}
 // ---------- weather ----------
 const WN=900,wg=new THREE.BufferGeometry(),wp=new Float32Array(WN*6);wg.setAttribute('position',new THREE.BufferAttribute(wp,3));
 const rainM=new THREE.LineBasicMaterial({color:0xdde6ef,transparent:true,opacity:.3});const rain=new THREE.LineSegments(wg,rainM);rain.frustumCulled=false;S.add(rain);
